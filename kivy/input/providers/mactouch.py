@@ -93,6 +93,7 @@ class MacMotionEvent(MotionEvent):
     shape, and mov (velocity) profiles.
     '''
 
+    # Additional attributes for velocity (mov profile), following TUIO convention
     __attrs__ = ('X', 'Y')
 
     def __init__(self, *args, **kwargs):
