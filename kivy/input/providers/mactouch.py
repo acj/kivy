@@ -108,6 +108,7 @@ class MacMotionEvent(MotionEvent):
         self.sx, self.sy = args[0], args[1]
         self.shape.width = args[2]
         self.shape.height = args[2]
+        # Extract velocity if provided: args format is (x, y, size, vx, vy)
         if len(args) >= 5:
             self.X, self.Y = args[3], args[4]
         super().depack(args)
