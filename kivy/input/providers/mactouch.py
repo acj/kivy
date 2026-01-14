@@ -89,21 +89,27 @@ else:
 
 
 class MacMotionEvent(MotionEvent):
-    '''MotionEvent representing a contact point on the touchpad. Supports pos
-    and shape profiles.
+    '''MotionEvent representing a contact point on the touchpad. Supports pos,
+    shape, and mov (velocity) profiles.
     '''
+
+    __attrs__ = ('X', 'Y')
 
     def __init__(self, *args, **kwargs):
         kwargs.setdefault('is_touch', True)
         kwargs.setdefault('type_id', 'touch')
         super().__init__(*args, **kwargs)
-        self.profile = ('pos', 'shape')
+        self.profile = ('pos', 'shape', 'mov')
+        self.X = 0.0
+        self.Y = 0.0
 
     def depack(self, args):
         self.shape = ShapeRect()
         self.sx, self.sy = args[0], args[1]
         self.shape.width = args[2]
         self.shape.height = args[2]
+        if len(args) >= 5:
+            self.X, self.Y = args[3], args[4]
         super().depack(args)
 
     def __str__(self):
@@ -184,7 +190,8 @@ class MacMotionEventProvider(MotionEventProvider):
 
             # prepare argument position
             norm_pos = data.normalized.position
-            args = (norm_pos.x, norm_pos.y, data.size)
+            norm_vel = data.normalized.velocity
+            args = (norm_pos.x, norm_pos.y, data.size, norm_vel.x, norm_vel.y)
 
             if data_id not in touches:
                 # increment uid
